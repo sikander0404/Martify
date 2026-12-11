@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop · Martify</title>
+<script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))</script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<link href="css/fx.css" rel="stylesheet">
+<link href="css/shop-fx.css" rel="stylesheet">
+<script defer src="js/fx.js"></script>
+<script defer src="js/shop-fx.js"></script>
+</head>
+<body data-page="shop" data-root="">
+<div id="nav"></div>
+<main class="container-xl">
+<div class="shell">
+  <div class="row g-4">
+    <aside class="col-lg-3 d-none d-lg-block"><div class="cat-side" id="catSide"></div></aside>
+    <div class="col-lg-9">
+      <div class="row g-3 scene">
+        <div class="col-xl-8"><div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000"></div></div>
+        <div class="col-xl-4"><div class="row g-3 h-100">
+          <div class="col-md-6 col-xl-12"><div class="promo p1 tilt"><h5 class="mb-1">Get up to <span style="color:var(--accent)">20% OFF</span></h5><div class="mb-2">Headphones</div><a href="#products" onclick="goSearch('headphones')">Shop now <i class="bi bi-arrow-right"></i></a><img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=400&q=70" alt="" onerror="this.style.display='none'"></div></div>
+          <div class="col-md-6 col-xl-12"><div class="promo p2 tilt"><span class="badge align-self-start mb-2" style="background:#d9d9ff;color:#4b4bd1">NEW ARRIVAL</span><h5 class="mb-1">Instant Camera</h5><a href="#products" onclick="goSearch('camera')">Shop now <i class="bi bi-arrow-right"></i></a><img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=400&q=70" alt="" onerror="this.style.display='none'"></div></div>
+        </div></div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mt-4 mb-3"><h5 class="mb-0">Explore popular categories</h5><a href="#products" class="small fw-bold" style="color:var(--accent)" onclick="state.cat='all';state.limit=PAGE;syncFilter()">See all categories <i class="bi bi-arrow-right"></i></a></div>
+      <div class="row g-3 scene" id="popular"></div>
+    </div>
+  </div>
+
+  <div class="feature-strip mt-4"><div class="row g-3">
+    <div class="col-6 col-lg-3 d-flex gap-3 align-items-center"><span class="feature-ico"><i class="bi bi-truck"></i></span><div><b class="small d-block">Free Shipping</b><small class="text-muted">On orders over Rs. 5,000</small></div></div>
+    <div class="col-6 col-lg-3 d-flex gap-3 align-items-center"><span class="feature-ico"><i class="bi bi-shield-check"></i></span><div><b class="small d-block">Secure Payment</b><small class="text-muted">100% secure payment</small></div></div>
+    <div class="col-6 col-lg-3 d-flex gap-3 align-items-center"><span class="feature-ico"><i class="bi bi-headset"></i></span><div><b class="small d-block">24/7 Support</b><small class="text-muted">Online support always</small></div></div>
+    <div class="col-6 col-lg-3 d-flex gap-3 align-items-center"><span class="feature-ico"><i class="bi bi-tag"></i></span><div><b class="small d-block">Best Deals</b><small class="text-muted">Get the best prices</small></div></div>
+  </div></div>
+</div>
+
+<section id="products" class="py-4" style="scroll-margin-top:90px">
+  <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-3">
+    <div><h3 class="mb-0">All products</h3><small class="text-muted" id="resultCount"></small></div>
+    <div class="d-flex gap-2 flex-wrap"><div class="search-box"><i class="bi bi-search text-muted"></i><input id="searchInput" placeholder="Search products by title" aria-label="Search by title"></div>
+      <select id="catSelect" class="form-select w-auto" aria-label="Filter by category"></select>
+      <select id="sortSelect" class="form-select w-auto" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A to Z</option></select></div>
+  </div>
+  <div class="row g-3 scene" id="grid"></div>
+  <div class="text-center mt-4" id="moreWrap"></div>
+</section>
+</main>
+
+<div class="modal fade" id="productModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"><div class="modal-header border-0"><h5 class="modal-title">Product details</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body pb-4" id="pmBody"></div></div></div></div>
+<div id="foot"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/products.js"></script>
+</body></html>

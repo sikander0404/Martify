@@ -1,0 +1,98 @@
+/* ===== Shop page extra animation ===== */
+
+/* logo: floating, with a light sweep and a gentle pulse on hover */
+.navbar-brand{position:relative;overflow:hidden;border-radius:12px}
+.brand-logo{animation:logoFloat 4.5s ease-in-out infinite,logoIn 1s var(--fx-ease) .5s backwards;transition:transform .4s var(--fx-ease),filter .4s}
+.navbar-brand:hover .brand-logo{transform:scale(1.07) rotate(-1.5deg);filter:drop-shadow(0 8px 16px rgba(168,50,255,.45))}
+.navbar-brand:after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:logoShine 5s ease-in-out 1.6s infinite;pointer-events:none}
+@keyframes logoFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes logoIn{from{opacity:0;scale:.6;rotate:-8deg;filter:blur(8px)}}
+@keyframes logoShine{0%,55%{left:-70%}100%{left:150%}}
+
+/* hero: slides in with a zoom, product image floats */
+.carousel-item.active .hero h1{animation:shopUp .9s var(--fx-ease) .1s backwards}
+.carousel-item.active .hero .tag{animation:shopUp .9s var(--fx-ease) 0s backwards}
+.carousel-item.active .hero p{animation:shopUp .9s var(--fx-ease) .22s backwards}
+.carousel-item.active .hero .btn{animation:shopUp .9s var(--fx-ease) .34s backwards,btnPulse 2.6s ease-in-out 1.4s infinite}
+.carousel-item.active .hero-img-wrap{animation:shopZoom 1.1s var(--fx-ease) .2s backwards}
+.hero-img{animation:shopFloat 5s ease-in-out infinite alternate}
+.hero-pedestal{animation:pedestalPulse 5s ease-in-out infinite alternate}
+.carousel-item{transition:transform .9s var(--fx-ease),opacity .6s}
+@keyframes shopUp{from{opacity:0;translate:0 30px}}
+@keyframes shopZoom{from{opacity:0;scale:.6;translate:60px 0;rotate:6deg}}
+@keyframes shopFloat{from{translate:0 -8px;rotate:-1.5deg}to{translate:0 10px;rotate:1.5deg}}
+@keyframes pedestalPulse{from{scale:1;opacity:.85}to{scale:.9;opacity:1}}
+@keyframes btnPulse{0%,100%{box-shadow:0 12px 24px -10px var(--accent)}50%{box-shadow:0 0 0 10px rgba(255,90,31,0),0 16px 34px -6px var(--accent)}}
+
+/* promo cards: image slides and tilts on hover */
+.promo img{transition:transform .8s var(--fx-ease)}
+.promo:hover img{transform:scale(1.12) rotate(-4deg) translateX(-6px)}
+.promo.p1,.promo.p2{background-size:200% 200%;animation:gradShift 8s ease infinite}
+@keyframes gradShift{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+
+/* category cards: pop in one by one, thumbnail bounces on hover */
+.cat-card{transition:transform .35s var(--fx-ease),box-shadow .35s}
+.cat-card:hover .thumb{animation:thumbBounce .7s var(--fx-ease)}
+.cat-card .thumb{transition:transform .5s var(--fx-ease)}
+.cat-card:hover .thumb img{transform:scale(1.15) rotate(4deg)}
+.cat-card .thumb img{transition:transform .6s var(--fx-ease)}
+@keyframes thumbBounce{30%{translate:0 -12px}60%{translate:0 3px}100%{translate:0 0}}
+
+/* sidebar categories slide in and nudge on hover */
+.cat-item{transition:transform .3s var(--fx-ease),background .25s,color .25s}
+.cat-item:hover{transform:translateX(6px)}
+.cat-item.active{animation:catPop .5s var(--fx-ease)}
+.cat-item .ci{transition:transform .4s var(--fx-ease)}
+.cat-item:hover .ci{transform:scale(1.25) rotate(-10deg)}
+@keyframes catPop{from{scale:.94}}
+#catSide .cat-item{animation:slideInL .6s var(--fx-ease) backwards}
+@keyframes slideInL{from{opacity:0;translate:-24px 0}}
+
+/* feature strip icons wobble in */
+.feature-ico{transition:transform .4s var(--fx-ease)}
+.feature-strip .d-flex:hover .feature-ico{transform:translateY(-4px) rotate(-12deg) scale(1.1)}
+.feature-ico i{display:inline-block;animation:icoBeat 3.2s ease-in-out infinite}
+.feature-strip .col-6:nth-child(2) .feature-ico i{animation-delay:.4s}
+.feature-strip .col-6:nth-child(3) .feature-ico i{animation-delay:.8s}
+.feature-strip .col-6:nth-child(4) .feature-ico i{animation-delay:1.2s}
+@keyframes icoBeat{0%,70%,100%{transform:none}80%{transform:scale(1.25) rotate(-8deg)}90%{transform:scale(.95)}}
+
+/* product grid: staggered cards when filtering, shine sweep on hover */
+#grid>div{animation:cardIn .6s var(--fx-ease) backwards;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes cardIn{from{opacity:0;translate:0 34px;scale:.92}}
+.pcard .pimg{position:relative;overflow:hidden}
+.pcard .pimg:after{content:"";position:absolute;top:0;bottom:0;left:-80%;width:50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .8s var(--fx-ease);pointer-events:none}
+.pcard:hover .pimg:after{left:140%}
+.pcard:hover .pimg img{transform:scale(1.1)}
+.pcard .btn-accent{transition:transform .25s var(--fx-ease)}
+.pcard:hover .btn-accent{transform:translateY(-2px) scale(1.05)}
+.stock-tag.low{animation:lowBlink 1.8s ease-in-out infinite}
+@keyframes lowBlink{50%{opacity:.55}}
+.disc-tag,.pimg .badge{animation:tagWiggle 4s ease-in-out infinite}
+@keyframes tagWiggle{0%,90%,100%{rotate:0deg}93%{rotate:-6deg}96%{rotate:6deg}}
+
+/* section title icon and search box focus glow */
+.search-box{transition:box-shadow .3s,border-color .3s,transform .3s var(--fx-ease)}
+.search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,90,31,.15);transform:scale(1.02)}
+
+/* fly-to-cart: the product image zooms into the cart icon */
+.fly-img{position:fixed;z-index:4000;border-radius:14px;object-fit:cover;pointer-events:none;box-shadow:0 14px 30px rgba(0,0,0,.35);transition:transform .85s cubic-bezier(.5,-.2,.7,.4),opacity .85s,width .85s,height .85s,left .85s cubic-bezier(.4,0,.2,1),top .85s cubic-bezier(.5,-.3,.7,.5)}
+.cart-bump{animation:cartBump .6s var(--fx-ease)}
+@keyframes cartBump{30%{transform:scale(1.3) rotate(-14deg)}60%{transform:scale(.92) rotate(6deg)}100%{transform:none}}
+
+/* confetti burst on add */
+.fx-spark{position:fixed;z-index:4000;width:8px;height:8px;border-radius:50%;pointer-events:none;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+
+/* floating bubbles behind the hero */
+.shop-bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.shop-bubbles i{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.8),rgba(255,138,76,.35));animation:bubble linear infinite;opacity:0}
+@keyframes bubble{0%{translate:0 0;opacity:0}15%{opacity:.7}100%{translate:var(--sx,20px) -520px;opacity:0}}
+
+/* back to top rocket */
+.to-top{position:fixed;right:22px;bottom:22px;z-index:1200;width:48px;height:48px;border-radius:50%;border:0;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 12px 26px -8px var(--accent);opacity:0;translate:0 30px;pointer-events:none;transition:opacity .4s,translate .5s var(--fx-ease)}
+.to-top.show{opacity:1;translate:0 0;pointer-events:auto}
+.to-top:hover i{animation:rocket .6s ease infinite alternate}
+@keyframes rocket{to{transform:translateY(-4px)}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
